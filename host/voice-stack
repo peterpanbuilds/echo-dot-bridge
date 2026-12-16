@@ -1,0 +1,31 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+. "$(dirname -- "$0")/../env.sh"
+[[ $# -eq 0 ]] || exit 2
+python3 -B "$BASE/status.py" --config-only
+[[ -d "$PIPEWIRE_RUNTIME_DIR" && ! -S "$PIPEWIRE_RUNTIME_DIR/pipewire-0" ]] || {
+    echo "Missing private runtime directory or socket already in use" >&2
+    exit 1
+}
+cd "$BASE/bridge"
+mkdir -p "$PULSE_RUNTIME_PATH"
+wait_ready() {
+    for n in {1..90}; do "$@" >/dev/null 2>&1 && return 0; sleep .1; done
+    echo "Startup failed at $1" >&2
+    exit 1
+}
+pipewire &
+wait_ready test -S "$PIPEWIRE_RUNTIME_DIR/pipewire-0"
+wireplumber -p policy &
+pipewire-pulse &
+wait_ready pactl info
+wait_ready pw-cli info 0
+pactl load-module module-null-sink sink_name=dotdot_mic_sink sink_properties=device.description=dotdot_Virtual_Mic_Sink rate=16000 channels=1 >/dev/null
+pactl load-module module-remap-source source_name=dotdot_mic master=dotdot_mic_sink.monitor source_properties=device.description=dotdot_Virtual_Mic >/dev/null
+pactl load-module module-null-sink sink_name=dotdot_spk_sink sink_properties=device.description=dotdot_Virtual_Speaker rate=16000 channels=1 >/dev/null
+wait_ready pactl set-default-source dotdot_mic
+wait_ready pactl set-default-sink dotdot_spk_sink
+dbus-run-session -- "$BASE/bin/dotdot" bridge --config config.local.toml --dotenv .env &
+wait -n || exit $?
+exit 1

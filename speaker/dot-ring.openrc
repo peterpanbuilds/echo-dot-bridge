@@ -1,0 +1,16 @@
+#!/sbin/openrc-run
+description="Call feedback for the Dot light ring"
+supervisor="supervise-daemon"
+command="/usr/bin/python3"
+command_args="-E -s -B -m ring.live serve"
+directory="/var/lib/dotdot/light"
+pidfile="/run/${RC_SVCNAME}.pid"
+respawn_delay=5
+respawn_max=4
+respawn_period=60
+
+depend() {
+    need localmount
+    after biscuit-ring biscuit-pipewire
+    before dotdot-satellite
+}

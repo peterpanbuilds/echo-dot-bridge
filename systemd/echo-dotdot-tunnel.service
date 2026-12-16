@@ -1,0 +1,11 @@
+[Unit]
+Description=Encrypted reverse tunnel: Echo Dot 127.0.0.1:8765 -> Linux dotdot bridge
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/ssh -N -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=8 -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -R 127.0.0.1:8765:127.0.0.1:8765 biscuit
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

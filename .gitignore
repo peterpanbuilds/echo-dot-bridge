@@ -1,0 +1,31 @@
+# Local bridge state and browser data
+.env
+.env.*
+*.local.toml*
+.chromium-profile/
+.config/
+bridge/
+audio/
+bin/
+*.log
+*.pem
+*.key
+id_*
+*.sqlite*
+*.db
+*.db-*
+# Devices, voices, firmware and build outputs
+flash/
+backup*/
+models/
+*.wav
+*.pcm
+*.onnx
+*.npz
+*.img
+*.bin
+*.zip
+*.tar*
+__pycache__/
+*.py[cod]
+.venv/

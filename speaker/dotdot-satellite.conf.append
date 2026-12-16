@@ -1,0 +1,4 @@
+# Local override for this Echo. Recheck after dotdot deploy rewrites conf.d.
+supervisor="supervise-daemon"
+respawn_delay=10
+respawn_max=0

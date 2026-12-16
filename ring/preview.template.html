@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="report-artifact" content="html-report-artifact.v1">
+<title>Dot 灯环工作室 · Ring Studio</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--a:#9af0d5;--muted:#a7b4c3;--edge:#303840;--panel:#181e25;--mono:ui-monospace,Consolas,monospace;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:#f5f7f8;background:#0d1015}
+body,h1,h2,h3,p,figure{margin:0}
+main{margin:auto;max-width:1190px;padding:0 clamp(16px,3vw,38px) 22px}
+header,.row,.bar,.brand,.controls,.rowbtn,.pair,footer{display:flex;align-items:center;gap:10px}
+header,.bar,footer{justify-content:space-between}
+header{padding:20px 0;border-bottom:1px solid var(--edge);margin-bottom:22px}
+h1{font-size:19px;letter-spacing:-.03em;white-space:nowrap}
+h2{font-size:25px;font-weight:600}
+h3{font-size:15px;font-weight:600}
+.brand{gap:13px}
+.logo{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 40deg,#c1ffe8,#5ae2bb,#2879ec,#ab82ff,#c1ffe8);mask:radial-gradient(transparent 48%,black 51%);display:block}
+small,.muted,p,footer{color:var(--muted);font-size:13px}
+.enlabel,.meta,time,output,.tag{font:12px/1.45 var(--mono);color:#b8c9d9;font-variant-numeric:tabular-nums}
+.enlabel,.meta{letter-spacing:.11em}
+small,.block{display:block}
+a{color:var(--a)}
+button,input,select,.btn{font:inherit;color:inherit;min-width:0}
+button,.btn,select,input[type=text]{background:#222930;border:1px solid #37414c;border-radius:9px;font-size:14px;min-height:38px;padding:7px 13px}
+button,.btn,select,input[type=range],input[type=color]{cursor:pointer;touch-action:manipulation}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .15s}
+button:hover,.btn:hover{background:#2a3640;border-color:#687987}
+button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true],.choice[aria-pressed=true]{background:#1c3c39;border-color:#6ad2b1;color:var(--a)}
+button.primary,.primary{background:var(--a);color:#0c2421;font-weight:650;border-color:transparent;text-decoration:none}
+button.primary:hover,.primary:hover{background:#bcffeb}
+.ghost{border-color:transparent;background:transparent;color:#bac7d2;padding:6px}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+input[type=range]{width:100%;accent-color:var(--a);margin:0;display:block;height:23px}
+input[type=color]{appearance:none;padding:0;background:none;border:0;width:32px;height:30px;flex:none}
+input[type=color]::-webkit-color-swatch{border:1px solid #cedde644;border-radius:6px}
+input[type=color]::-webkit-color-swatch-wrapper{padding:1px}
+input[type=checkbox]{accent-color:var(--a)}
+[hidden],[lang="zh-CN"] [data-en],[lang="en"] [data-zh]{display:none!important}
+.workspace{display:grid;grid-template-columns:1.08fr 1fr;gap:18px;align-items:start}
+.stage,.panel,.story,details{border:1px solid var(--edge);border-radius:20px;overflow:hidden;min-width:0}
+.stage{background:radial-gradient(ellipse at 50% 38%,#253942 1%,#121c25 55%,#11171e 80%);padding:22px 26px;position:sticky;top:10px;isolation:isolate}
+.stage:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.17;background:radial-gradient(#87a2bb55 .8px,transparent 1px) center/18px 18px;mask:linear-gradient(black,transparent 82%)}
+.status{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--a)}
+.status:before{content:"";width:6px;height:6px;background:currentColor;border-radius:5px}
+.stage canvas{cursor:crosshair;width:100%;max-width:min(420px,49vh);display:block;aspect-ratio:1;margin:0 auto;touch-action:pan-y}
+#hint{min-height:24px}
+#seek{margin:11px 0 13px}
+.controls{gap:7px}
+.controls button{font-size:13px;padding:7px 11px}
+#pause{min-width:79px}
+#loop{margin-left:auto}
+.panel,.story,details{background:var(--panel);padding:21px}
+.tabs{display:flex;gap:4px;background:#10151b;border-radius:12px;padding:4px;margin-bottom:17px}
+.tabs button{flex:1;border:0;background:none;padding:7px 4px;color:#abb8c6}
+.tabs button[aria-pressed=true]{background:#34434b;color:#fff;font-weight:600}
+.choices,.segments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.choices button{padding:6px 4px;font-size:13px;border-radius:8px;background:#20272f;line-height:1.24;min-height:37px;border-color:#353f48}
+i.dot{display:block;width:8px;height:8px;border-radius:50%;background:var(--swatch);box-shadow:0 0 9px color-mix(in srgb,var(--swatch) 54%,transparent);flex:none}
+.group{font-size:12px;margin:13px 0 7px;color:#c2ccd8;letter-spacing:.02em}
+.settings,.actions,.sectionline{border-top:1px solid var(--edge);margin-top:16px;padding-top:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
+label{font-size:13px}
+output{color:var(--a)}
+#tone{margin-top:5px;flex-wrap:wrap;gap:9px}
+.swatch{border-radius:50%;min-height:0;width:21px;height:21px;padding:0;background:var(--color);border:2px solid transparent}
+.swatch[aria-pressed=true],.swatch:hover{background:var(--color);outline:1px solid #fff;outline-offset:2px;border-color:#181e25}
+#save{flex:1;white-space:nowrap}
+#paintPanel p,#soundPanel p{margin:9px 0 16px}
+.segments{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}
+.segments button{padding:7px 0;background:var(--color);color:white;text-shadow:0 1px 4px #000,0 1px 3px #000;font:14px var(--mono);min-height:43px}
+.rowbtn{flex-wrap:wrap}
+#pattern{width:100%;margin-top:6px}
+#meter{display:flex;gap:1px;align-items:center;height:90px;margin:20px 0;background:#0d141b;padding:8px;border-radius:12px}
+#meter b{flex:1;background:var(--a);border-radius:2px;min-height:1px}
+#meter b.past{background:#4e968a}
+.story,details{margin-top:18px}
+#clips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+#clips button{flex:1 0 auto;padding:7px 10px;border-left:3px solid var(--swatch);font-size:13px;white-space:nowrap}
+#clips span{font:11px var(--mono);color:#b8c9d9}
+#clips button.active{background:#34534d;color:white}
+#title{width:160px;max-width:100%;flex:1}
+#notice{color:var(--a);font-size:13px;margin-top:9px;overflow-wrap:anywhere}
+#notice:empty{margin:0}
+details{font-size:14px;padding:14px 20px}
+summary{cursor:pointer}
+details p{margin-top:10px}
+footer{margin-top:22px;flex-wrap:wrap;font-size:12px}
+@media(max-width:985px){.workspace{grid-template-columns:1fr 1.1fr}.panel,.stage{padding:16px}.choices{grid-template-columns:repeat(3,minmax(0,1fr))}.controls,.bar{flex-wrap:wrap}.controls{gap:4px}.controls button{padding:6px 8px}.enlabel{display:none}.actions{flex-wrap:wrap}}
+@media(max-width:755px){.workspace{grid-template-columns:1fr;gap:12px}.stage{position:relative;top:auto}.stage canvas{max-width:290px}.choices{grid-template-columns:repeat(4,minmax(0,1fr))}header{padding:14px 0;margin-bottom:12px}.meta{font-size:10px}.brand{gap:8px}h1{font-size:17px}.logo{width:24px;height:24px}#lang{font-size:12px}.controls button{font-size:12px}.stage{padding:15px}h2{font-size:21px}.story{padding:15px}.story .bar{gap:9px}.story .rowbtn{gap:6px}.story button{font-size:13px;padding:6px 9px}.actions{gap:6px}.actions button{padding:6px 9px}#hint{min-height:0}.tabs{margin-bottom:12px}.group{margin:9px 0 6px}}
+@media(max-width:449px){.choices{grid-template-columns:repeat(3,minmax(0,1fr))}.controls button{padding:5px 7px}#pause{min-width:60px}.stage .bar{gap:4px}#count{display:none}header button{padding:6px 8px}.story .rowbtn{width:100%}.grid{column-gap:15px}#loop{margin-left:0}}
+#mini{position:fixed;z-index:5;top:0;left:0;right:0;background:#111923fa;border-bottom:1px solid #43515c;display:flex;align-items:center;gap:9px;padding:3px 12px}
+#mini canvas{width:76px;height:76px}
+#miniPlay{margin-left:auto}
+#miniName{font-size:14px}
+#miniTime{font:11px var(--mono)}
+@media(max-width:755px){header{flex-wrap:wrap}header .row{flex-wrap:wrap}html{scroll-padding-top:90px}.story .rowbtn{width:auto}}
+@media(max-width:380px){header{gap:4px}header .row,#mini{gap:4px}.logo{width:19px;height:19px}h1{font-size:15px}#mini{padding:3px 6px}#mini button{padding:5px}#mini canvas{width:62px;height:62px}#miniTime{font-size:10px}.choices button{font-size:12px;padding:4px 1px;gap:4px}#loop{padding:3px}}
+@media(max-width:565px){header .row{width:100%}header .row #lang{position:absolute;top:10px;right:16px}#quick,#session{flex:1}header{padding:17px 0 11px;gap:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><i class="logo"></i><h1><span data-zh>灯环工作室</span><span data-en>Ring Studio</span></h1><span class="enlabel">ECHO DOT / 02</span></div>
+<div class="row"><button class="ghost" id="lang">English</button><button id="quick" class="primary">▷ <span data-zh>情绪演示</span><span data-en>Mood demo</span></button><button id="session">▷ <span data-zh>对话演示</span><span data-en>Call demo</span></button></div>
+</header>
+<div id="mini" hidden><canvas width="184" height="184" aria-hidden="true"></canvas>
+<div><b id="miniName"></b><small id="miniTime"></small></div>
+<button id="miniPlay"></button><button id="up">↑ <span data-zh>预览</span><span data-en>View</span></button></div>
+<div class="workspace">
+<section class="stage">
+<div class="bar"><span class="meta"><span data-zh>点灯环调朝向 · 绘制时上色</span><span data-en>Tap ring to turn or paint</span></span><span class="status"><span data-zh>离线预览</span><span data-en>Offline preview</span></span></div>
+<canvas width="960" height="960" aria-label="12 段灯环 / 12 RGB segments"></canvas>
+<div class="bar"><h2 id="name"></h2><time id="clock"></time></div>
+<p id="hint"></p>
+<input aria-label="进度 / Scrub" id="seek" type="range" min="0" step="1" value="0">
+<div class="controls"><button class="primary" id="pause"></button><button id="replay"><span data-zh>重播</span><span data-en>Replay</span></button><button id="step"><span data-zh>下一帧</span><span data-en>Step</span></button><button id="loop" aria-pressed="false">↻ <span data-zh>循环</span><span data-en>Loop</span></button></div>
+</section>
+<section class="panel">
+<div class="tabs"><button id="library"><span data-zh>灯效库</span><span data-en>Presets</span></button><button id="paint"><span data-zh>逐段绘制</span><span data-en>Paint</span></button><button id="sound"><span data-zh>音频律动</span><span data-en>Audio</span></button></div>
+<div id="libraryPanel">
+<h3 class="group"><span data-zh>通话与方向</span><span data-en>Call & direction</span></h3><div id="calls" class="choices"></div>
+<h3 class="group"><span data-zh>情绪</span><span data-en>Expressions</span></h3><div id="moods" class="choices"></div>
+<h3 class="group"><span data-zh>氛围</span><span data-en>Ambient</span></h3><div id="ambient" class="choices"></div>
+</div>
+<div id="paintPanel" hidden>
+<h3><span data-zh>画出你的图案</span><span data-en>Draw a pattern</span></h3>
+<p><span data-zh>选笔色，点灯环或编号涂色。1 在正上方，顺时针排列。</span><span data-en>Choose a brush and tap a segment. 1 is at the top, clockwise.</span></p>
+<div class="rowbtn"><input type="color" aria-label="笔色 / Brush" value="#ffb876" id="brush"><button id="erase"><span data-zh>擦除</span><span data-en>Erase</span></button><button id="fill"><span data-zh>全涂</span><span data-en>Fill</span></button><button id="clear"><span data-zh>清空</span><span data-en>Clear</span></button><button id="undo"><span data-zh>撤销</span><span data-en>Undo</span></button></div>
+<div class="segments" id="segments"></div>
+<label><span data-zh>图案运动</span><span data-en>Motion</span><select id="pattern"><option value="hold">停留 / Hold</option><option value="spin">旋转 / Rotate</option><option value="breath">呼吸 / Breathe</option><option value="pulse">双心跳 / Pulse</option></select></label>
+</div>
+<div id="soundPanel" hidden>
+<h3><span data-zh>用声音画光</span><span data-en>Light from sound</span></h3>
+<p><span data-zh>选择本地短音频，按响度生成光弧。最多读取 8 MB，取前 12 秒。只提取强弱，不开麦、不上传、不播放声音。</span><span data-en>Choose a short local recording up to 8 MB. Only the first 12 seconds drive the arcs. No mic, upload or sound playback.</span></p>
+<div class="rowbtn"><button id="loadAudio"><span data-zh>选择音频</span><span data-en>Choose audio</span></button><input type="file" hidden id="audio" accept="audio/*"><button id="sample"><span data-zh>示例节奏</span><span data-en>Demo rhythm</span></button></div>
+<div id="meter"></div>
+<small id="source"></small>
+</div>
+<div class="settings">
+<div class="bar"><h3><span data-zh>调节当前灯效</span><span data-en>Adjust effect</span></h3><button class="ghost" id="reset"><span data-zh>恢复默认</span><span data-en>Reset</span></button></div>
+<div class="grid">
+<label><span class="bar"><span data-zh>亮度</span><span data-en>Intensity</span><output id="brightnessOut"></output></span><input id="brightness" type="range" min="1" max="100"></label>
+<label><span class="bar"><span data-zh>朝向</span><span data-en>Angle</span><output id="angleOut"></output></span><input id="angle" type="range" min="0" max="11"></label>
+<label><span class="bar"><span data-zh>速度</span><span data-en>Speed</span><output id="speedOut"></output></span><input id="speed" type="range" min="50" max="200" step="5"></label>
+<label><span class="bar"><span data-zh>拖尾</span><span data-en>Trail</span><output id="trailOut"></output></span><input id="trail" type="range" min="0" max="6"></label>
+</div>
+<div class="row" id="tone"><button id="natural" class="ghost"><span data-zh>原色</span><span data-en>Original</span></button><input type="color" id="tint" aria-label="整体着色 / Tint"><label class="row"><input id="mirror" type="checkbox"><span data-zh>左右翻转</span><span data-en>Mirror</span></label></div>
+</div>
+<div class="row actions"><a class="btn primary" id="save" download>↓ <span data-zh>导出灯效</span><span data-en>Export effect</span></a><button id="append">＋ <span data-zh>加入编排</span><span data-en>Add to mix</span></button><span class="muted" id="count"></span></div>
+<div role="status" id="notice"></div>
+</section>
+</div>
+<section class="story">
+<div class="bar"><div><h3><span data-zh>情绪编排</span><span data-en>Sequence</span>　<output id="mixTime"></output></h3><small><span data-zh>点击片段载入副本，最多 8 段。</span><span data-en>Select a clip to edit a copy. Up to 8 clips.</span></small></div>
+<div class="rowbtn"><button id="mixPlay" class="primary">▷ <span data-zh>播放编排</span><span data-en>Play mix</span></button><button id="mixSave"><span data-zh>导出整段</span><span data-en>Export mix</span></button><button id="pop"><span data-zh>撤回末段</span><span data-en>Remove last</span></button><button id="empty"><span data-zh>清空</span><span data-en>Clear</span></button></div></div>
+<div id="clips"></div>
+<div class="bar sectionline">
+<label class="row"><span data-zh>配方名</span><span data-en>Name</span> <input id="title" type="text" value="Dot" maxlength="36"></label>
+<div class="rowbtn"><button id="recipe"><span data-zh>保存配方</span><span data-en>Save recipe</span></button><button id="readRecipe"><span data-zh>载入配方</span><span data-en>Load recipe</span></button><input type="file" hidden accept=".json" id="json"></div>
+</div>
+<small id="recipeNote" role="status"><span data-zh>配方包含当前灯效和整组编排，下载为 JSON。重新打开网页前请先保存。</span><span data-en>Download the current effect and the mix as JSON before closing this page.</span></small>
+</section>
+<details id="limitations">
+<summary><span data-zh>预览、导出和设备说明</span><span data-en>Preview, files & hardware</span></summary>
+<p><span data-zh>先试「朝向」和角度滑块，再试「心动」或从编号绘制图案。调节只影响当前片段。方向是手动模拟，情绪由你选择。对话演示使用原始的五段状态。循环仅供预览。</span><span data-en>Try Focus with the angle slider, then Heartbeat or a custom drawing. Edits apply to the current clip. Direction and moods are manual. Call demo plays five original cues. Looping is preview-only.</span></p>
+<p><span data-zh>每帧 50 毫秒，每段结尾熄灭。亮度在生成值基础上缩放，生成强度 {{LEVEL}}%，起始偏移 {{OFFSET}} 格。配方可在相同生成参数的页面中恢复。导出 .animation 只含灯光数据，不会控制音箱。</span><span data-en>Frames last 50 ms. Each clip ends dark. Intensity scales the build level of {{LEVEL}}%, with a {{OFFSET}}-step offset. Restore recipes in a matching build. The .animation export contains light data only.</span></p>
+<p><span data-zh>实机的环境光和系统优先级会影响灯光。尚未验证硬件亮度、实际方位、通话切换及静音让位。</span><span data-en>Physical brightness, orientation, live calls and mute priority still require device tests.</span></p>
+</details>
+<!--LOCAL-->
+<footer><span id="verification"><span data-zh>生成于</span><span data-en>Built</span> {{WHEN}}</span><span id="sources"><a href="https://github.com/peterpanbuilds/echo-dot-bridge/tree/main/ring"><span data-zh>项目说明</span><span data-en>Guide</span></a>　<a href="https://github.com/liamtw22/pmaports-biscuit/blob/v1.0/device/testing/device-amazon-biscuit/biscuit-ring.py#L9-L25"><span data-zh>动画格式</span><span data-en>Frame format</span></a></span></footer>
+</main>
+<script type="application/json" id="frames"><!--DATA--></script>
+<script>
+'use strict';
+if(document.getElementById('frames').textContent.startsWith('<')) {
+  document.querySelector('main').textContent='请先生成页面 / Build first · python3 ring/effects.py my-ring';
+} else {
+const BUILD={level:Number("{{LEVEL}}"),offset:Number("{{OFFSET}}")};
+<!--STUDIO-->
+}
+</script>
+</body>
+</html>

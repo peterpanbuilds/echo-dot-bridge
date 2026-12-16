@@ -1,0 +1,31 @@
+# dotdot v0.2.0. Omitted fields use upstream defaults.
+[bridge]
+host = "127.0.0.1"
+port = 8765
+backend = "chatgpt-dot-call"
+idle_timeout_sec = 90
+max_call_duration_sec = 1800
+
+[bridge.routes]
+hey_dot = "chatgpt-dot-call"
+
+[backends.chatgpt_dot_call]
+url = "https://chatgpt.com/dots/home"
+profile_dir = ".chromium-profile"
+headless = true
+
+[satellite]
+device_id = "my-speaker"
+bridge_url = "ws://127.0.0.1:8765/ws"
+assistant_mic_sock = "/run/biscuit-mic/call.sock"
+call_mic_sock = "/run/biscuit-mic/call.sock"
+enable_wake_word = true
+wake_word_phrase = "hey dot :1.5 #0.12 @hey_dot, hello dot @hey_dot"
+wake_word_threshold = 0.15
+wake_word_score = 2.0
+wake_word_threads = 1
+
+[deploy]
+ssh_host = "biscuit"
+satellite_binary_path = "../bin/dotdot-satellite"
+# If needed, set sherpa_lib_path to your local aarch64 musl build.

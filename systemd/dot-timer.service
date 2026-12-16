@@ -1,0 +1,18 @@
+[Unit]
+Description=Local voice timer relay for a single Echo Dot
+After=network-online.target echo-dotdot.service
+
+[Service]
+WorkingDirectory=%h/.local/share/echo-dotdot/timer-kit
+RuntimeDirectory=dot-timer
+RuntimeDirectoryMode=0700
+UMask=0077
+Environment=PYTHONPATH=%h/.local/share/echo-dotdot/timer-kit/lib:%h/.local/share/echo-dotdot/audio/usr/lib/python3/dist-packages
+Environment=OPENBLAS_NUM_THREADS=1
+ExecStart=/usr/bin/python3 -sB -m timers.gateway
+Restart=always
+RestartSec=4
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
